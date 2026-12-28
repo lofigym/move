@@ -97,6 +97,7 @@ a.primary,a.secondary{display:block;text-align:center;text-decoration:none}
     <h1>Разум</h1>
     <p class="lead">Простая медитация на дыхание. Выбери время, сядь удобно и начинай.</p>
     <div class="card"><h2>Сколько времени?</h2><div class="chips"><button class="chip" data-sit="5">5 мин</button><button class="chip" data-sit="10">10 мин</button><button class="chip" data-sit="15">15 мин</button><button class="chip" data-sit="20">20 мин</button></div><p class="note">Если ты только начинаешь, хватит 5 минут. В статы идут медитации от 1 минуты.</p></div>
+    <div class="card"><h2>Фоновый звук</h2><div class="chips"><button class="chip" data-bg="none">Тишина</button><button class="chip" data-bg="rain">🌧️ Дождь</button><button class="chip" data-bg="waves">🌊 Волны</button><button class="chip" data-bg="wind">🍃 Ветер</button><button class="chip" data-bg="hum">🔔 Гул</button></div><div id="bgVolRow" style="margin-top:16px"><label class="lbl" for="bgVol">Громкость фона</label><input id="bgVol" type="range" min="10" max="100" step="5" style="margin:12px 0 0"></div><p class="note">Нажми на звук, чтобы послушать. Приложение создаёт его само, интернет не нужен.</p></div>
     <button class="primary" id="sitStart">НАЧАТЬ МЕДИТАЦИЮ →</button>
     <div class="card">
       <h2>Как медитировать</h2>
@@ -217,7 +218,7 @@ a.primary,a.secondary{display:block;text-align:center;text-decoration:none}
 const RU_LIKE=/^(ru|uk|be|kk|ky|az|uz|tg|hy|ka)/i;
 let lang=localStorage.getItem("moveLang")||(localStorage.getItem("moveHistory")||RU_LIKE.test(navigator.language||"")?"ru":"en");
 const EN={
-"Тело": "Body", "Разум": "Mind", "Простая медитация на дыхание. Выбери время, сядь удобно и начинай.": "A simple breathing meditation. Pick a time, sit comfortably and begin.", "Сколько времени?": "How long?", "5 мин": "5 min", "10 мин": "10 min", "15 мин": "15 min", "20 мин": "20 min", "Если ты только начинаешь, хватит 5 минут. В статы идут медитации от 1 минуты.": "If you're new to this, 5 minutes is plenty. Meditations of 1 minute or more count towards your stats.", "Пока мало данных":"Not enough data yet","Набери 5 минут упражнений, и здесь появится вывод о балансе.":"Do 5 minutes of exercise and your balance summary will appear here.", "НАЧАТЬ МЕДИТАЦИЮ →": "START MEDITATION →", "Как медитировать": "How to meditate", "Сядь удобно, спина прямая, но не напряжённая. Можно на стул.": "Sit comfortably with your back straight but relaxed. A chair is fine.", "Закрой глаза и дыши как обычно. Следи за вдохом и выдохом.": "Close your eyes and breathe normally. Follow each breath in and out.", "Считай каждый выдох: 1, 2, 3 и так до 10. Потом снова с 1.": "Count each breath out: 1, 2, 3 and so on up to 10. Then start again from 1.", "Сбился или задумался? Спокойно начни с 1. Отвлекаться нормально.": "Lost count or drifted off? Calmly start from 1. Getting distracted is normal.", "Колокольчик подскажет, когда время закончится.": "A bell will tell you when the time is up.", "Не блокируй телефон, иначе колокольчик может не прозвучать. Если стало тревожно или неприятно, открой глаза и остановись.": "Don't lock your phone, or the bell may not sound. If you feel anxious or unwell, open your eyes and stop.", "МЕДИТАЦИЯ": "MEDITATION", "Считай выдохи до 10": "Count your breaths out to 10", "Сбился — спокойно начни с 1.": "Lost count? Calmly start from 1.", "Готово": "Done", "Не спеши вставать. Открой глаза и сделай пару спокойных вдохов.": "No rush to get up. Open your eyes and take a few calm breaths.", "Закрыть": "Close", "Завершить": "Finish", "3 минуты медитации идут в счёт как 1 минута упражнений, иначе разум всегда перевешивал бы тело.": "3 minutes of meditation count as 1 minute of exercise, otherwise mind would always outweigh body.", "Тело: {0} · разум: {1}": "Body: {0} · mind: {1}", "до уровня {0} ещё {1} мин упражнений": "{1} min of exercise to level {0}", "Заверши хотя бы одно упражнение или медитацию, и здесь появится твоя фигура.": "Finish an exercise or a meditation and your shape will appear here.", "Тело в балансе, разум отстаёт": "Body is balanced, mind is behind", "Попробуй короткую медитацию.": "Try a short meditation.", "Помедитировать": "Meditate", "Тренировок: {0} · {1} мин": "Workouts: {0} · {1} min", "Медитаций: {0} · {1} мин": "Meditations: {0} · {1} min", "Медитация": "Meditation", "Здесь появятся завершённые тренировки и медитации.": "Completed workouts and meditations will appear here.",
+"Тело": "Body", "Разум": "Mind", "Простая медитация на дыхание. Выбери время, сядь удобно и начинай.": "A simple breathing meditation. Pick a time, sit comfortably and begin.", "Сколько времени?": "How long?", "5 мин": "5 min", "10 мин": "10 min", "15 мин": "15 min", "20 мин": "20 min", "Если ты только начинаешь, хватит 5 минут. В статы идут медитации от 1 минуты.": "If you're new to this, 5 minutes is plenty. Meditations of 1 minute or more count towards your stats.", "Пока мало данных":"Not enough data yet","Набери 5 минут упражнений, и здесь появится вывод о балансе.":"Do 5 minutes of exercise and your balance summary will appear here.", "НАЧАТЬ МЕДИТАЦИЮ →": "START MEDITATION →", "Фоновый звук": "Background sound", "Тишина": "Silence", "🌧️ Дождь": "🌧️ Rain", "🌊 Волны": "🌊 Waves", "🍃 Ветер": "🍃 Wind", "🔔 Гул": "🔔 Hum", "Громкость фона": "Background volume", "Нажми на звук, чтобы послушать. Приложение создаёт его само, интернет не нужен.": "Tap a sound to listen. The app creates it on the fly, no internet needed.", "Как медитировать": "How to meditate", "Сядь удобно, спина прямая, но не напряжённая. Можно на стул.": "Sit comfortably with your back straight but relaxed. A chair is fine.", "Закрой глаза и дыши как обычно. Следи за вдохом и выдохом.": "Close your eyes and breathe normally. Follow each breath in and out.", "Считай каждый выдох: 1, 2, 3 и так до 10. Потом снова с 1.": "Count each breath out: 1, 2, 3 and so on up to 10. Then start again from 1.", "Сбился или задумался? Спокойно начни с 1. Отвлекаться нормально.": "Lost count or drifted off? Calmly start from 1. Getting distracted is normal.", "Колокольчик подскажет, когда время закончится.": "A bell will tell you when the time is up.", "Не блокируй телефон, иначе колокольчик может не прозвучать. Если стало тревожно или неприятно, открой глаза и остановись.": "Don't lock your phone, or the bell may not sound. If you feel anxious or unwell, open your eyes and stop.", "МЕДИТАЦИЯ": "MEDITATION", "Считай выдохи до 10": "Count your breaths out to 10", "Сбился — спокойно начни с 1.": "Lost count? Calmly start from 1.", "Готово": "Done", "Не спеши вставать. Открой глаза и сделай пару спокойных вдохов.": "No rush to get up. Open your eyes and take a few calm breaths.", "Закрыть": "Close", "Завершить": "Finish", "3 минуты медитации идут в счёт как 1 минута упражнений, иначе разум всегда перевешивал бы тело.": "3 minutes of meditation count as 1 minute of exercise, otherwise mind would always outweigh body.", "Тело: {0} · разум: {1}": "Body: {0} · mind: {1}", "до уровня {0} ещё {1} мин упражнений": "{1} min of exercise to level {0}", "Заверши хотя бы одно упражнение или медитацию, и здесь появится твоя фигура.": "Finish an exercise or a meditation and your shape will appear here.", "Тело в балансе, разум отстаёт": "Body is balanced, mind is behind", "Попробуй короткую медитацию.": "Try a short meditation.", "Помедитировать": "Meditate", "Тренировок: {0} · {1} мин": "Workouts: {0} · {1} min", "Медитаций: {0} · {1} мин": "Meditations: {0} · {1} min", "Медитация": "Meditation", "Здесь появятся завершённые тренировки и медитации.": "Completed workouts and meditations will appear here.",
 "Move — генератор тренировок":"Move — workout generator","Тренируйся где угодно":"Train anywhere","Твоя тренировка.":"Your workout.","Твой ритм.":"Your pace.",
 "Выбери зоны, время и уровень. Мы соберём тренировку из упражнений с собственным весом.":"Pick your areas, time and level. We'll build a bodyweight workout for you.",
 "01 / Что тренируем?":"01 / What are we training?","💪 Верх тела":"💪 Upper body","🦵 Низ тела":"🦵 Lower body","🔥 Пресс и корпус":"🔥 Abs and core","❤️ Кардио":"❤️ Cardio","🧘 Мобильность":"🧘 Mobility","⚡ Всё тело":"⚡ Full body",
@@ -586,11 +587,11 @@ let counted=false;
 function paintDone(){const half=totalElapsed>=sessionMinutes*30;if(half&&!counted){counted=true;countWorkout();}const q=goalState();$("doneGoalText").textContent=T("Цель на неделю: {0} из {1}",q.n,goal);$("doneDots").innerHTML=goalDots(q.n);$("doneStreak").textContent=half?streakText(q):T("Пройдено меньше половины, поэтому тренировка не идёт в цель.");$("share").textContent=T("Поделиться результатом");$("share").classList.toggle("hidden",!half);}
 // ===== Нижнее меню =====
 const TABS={train:"setup",mind:"mindTab",stats:"statsTab",log:"logTab",settings:"settingsTab"};
-function setTab(t){for(const k in TABS)$(TABS[k]).classList.toggle("hidden",k!==t);document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("nav").classList.remove("hidden");if(t==="stats")renderStats();if(t==="log")renderHistory();if(t==="settings"){closeForm();renderSettings();}window.scrollTo(0,0);}
+function setTab(t){bgStop(.4);for(const k in TABS)$(TABS[k]).classList.toggle("hidden",k!==t);document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("nav").classList.remove("hidden");if(t==="stats")renderStats();if(t==="log")renderHistory();if(t==="settings"){closeForm();renderSettings();}window.scrollTo(0,0);}
 function openTab(t){const st=history.state;if(t==="train"){if(st&&st.t)history.back();else setTab("train");return;}if(st&&st.t)history.replaceState({t},"");else history.pushState({t},"");setTab(t);}
 const levelNames={easy:T("Лёгкий"),normal:T("Средний"),hard:T("Сложный")};
 // ===== Настройки =====
-const APP_VERSION="1.9.6";
+const APP_VERSION="1.9.7";
 const saveCustom=()=>localStorage.setItem("moveCustom",JSON.stringify(exercises.filter(e=>e.c)));
 const LV_NAMES={1:"Лёгкое",3:"Среднее",4:"Сложное"};
 let formZones=new Set(),formLevel=3,editing=null;
@@ -716,6 +717,64 @@ function phaseText(s){const of=k=>{const a=session.filter(x=>x.kind===k&&x.round
 function paintSide(s){const on=SIDED.has(s.name),second=on&&remaining<=Math.floor(s.dur/2);$("sideHint").classList.toggle("hidden",!on);$("exerciseVisual").classList.toggle("flip",second);if(on)$("sideHint").textContent=T(second?"↔ Смени сторону":"Сторона 1 из 2, на середине будет сигнал");$("sideHint").classList.toggle("now",second);}
 function showSetup(){pause();document.body.classList.remove("rest");["workout","done"].forEach(x=>$(x).classList.add("hidden"));setTab("train");}
 function goSetup(){if(history.state&&history.state.w)history.back();else showSetup();}
+// ===== Фоновый звук медитации: записей нет, всё собирается из шума и синусоид =====
+const BG_KINDS=["none","rain","waves","wind","hum"];
+let bgKind=localStorage.getItem("moveBg")||"none",bgVol=+(localStorage.getItem("moveBgVol")||60),bg=null,bgPreview=null,bgNoise=null;
+if(!BG_KINDS.includes(bgKind))bgKind="none";if(!(bgVol>=10&&bgVol<=100))bgVol=60;
+const bgGain=()=>Math.pow(bgVol/100,2);
+// Розовый шум, коричневый шум и капли. Начало и конец сведены, чтобы на стыке петли не было щелчка.
+function bgBuffers(c){
+ const sr=c.sampleRate,make=(sec,fill)=>{const n=Math.floor(sec*sr),x=Math.floor(sr/2),b=c.createBuffer(2,n,sr);for(let ch=0;ch<2;ch++){const r=fill(n+x),d=b.getChannelData(ch);d.set(r.subarray(0,n));for(let i=0;i<x;i++){const k=i/x*Math.PI/2;d[i]=r[i]*Math.sin(k)+r[n+i]*Math.cos(k);}}return b;};
+ const pink=n=>{const d=new Float32Array(n);let a=0,b=0,e=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;a=.99765*a+w*.099046;b=.963*b+w*.2965164;e=.57*e+w*1.0526913;d[i]=(a+b+e+w*.1848)*.2;}return d;};
+ const brown=n=>{const d=new Float32Array(n);let a=0;for(let i=0;i<n;i++){a=a*.996+(Math.random()*2-1)*.06;d[i]=a;}return d;};
+ const drops=n=>{const d=new Float32Array(n),count=Math.floor(n/sr*14);for(let k=0;k<count;k++){const at=Math.floor(Math.random()*n),f=900+Math.random()*2600,len=Math.floor(sr*(.012+Math.random()*.03)),v=.05+.3*Math.pow(Math.random(),3);for(let i=0;i<len&&at+i<n;i++){const z=i/len;d[at+i]+=v*Math.sin(2*Math.PI*f*(1+z*.25)*i/sr)*Math.min(1,z*12)*Math.pow(1-z,3);}}return d;};
+ return{pink:make(11,pink),brown:make(13,brown),drops:make(17,drops)};
+}
+// Собирает звук в контексте c и отдаёт источники, которые потом нужно остановить.
+function bgBuild(c,kind,out){
+ const src=[],t=c.currentTime,B=bgNoise&&bgNoise.pink.sampleRate===c.sampleRate?bgNoise:bgNoise=bgBuffers(c);
+ const noise=b=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.start(t,Math.random()*b.duration);src.push(s);return s;};
+ const filter=(type,f,q)=>{const x=c.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q||.5;return x;};
+ const gain=v=>{const g=c.createGain();g.gain.value=v;return g;};
+ const chain=(...a)=>{a.reduce((p,q)=>(p.connect(q),q));return a[a.length-1];};
+ // Медленное качание параметра p на ±depth; phase от 0 до 1 задаёт, с какого места начать.
+ const sway=(p,hz,depth,phase=0)=>{const n=new Float32Array([0,Math.sin(phase*2*Math.PI)]),m=new Float32Array([0,Math.cos(phase*2*Math.PI)]),o=c.createOscillator();o.setPeriodicWave(c.createPeriodicWave(n,m,{disableNormalization:true}));o.frequency.value=hz;const g=gain(depth);o.connect(g);g.connect(p);o.start(t);src.push(o);};
+ // Самый низ телефонный динамик не играет, а запас громкости он съедает.
+ if(kind!=="hum"){const hp=filter("highpass",110);hp.connect(out);out=hp;}
+ if(kind==="rain"){
+  const body=gain(.5);sway(body.gain,.043,.07);sway(body.gain,.071,.05,.3);
+  chain(noise(B.pink),filter("highpass",500),filter("lowpass",6500),body,out);
+  chain(noise(B.brown),filter("lowpass",260),gain(.16),out);
+  chain(noise(B.drops),filter("lowpass",5000),gain(1.1),out);
+ }else if(kind==="waves"){
+  // Две волны с разным периодом: примерно 10 и 14 секунд, поэтому рисунок не повторяется.
+  [[.1,.64,1250,750,.5],[.071,.38,900,500,.05]].forEach(([hz,v,f,df,ph])=>{const lp=filter("lowpass",f),g=gain(v*.55);sway(lp.frequency,hz,df,ph);sway(g.gain,hz,v*.45,ph);chain(noise(B.pink),lp,g,out);});
+  chain(noise(B.brown),filter("lowpass",220),gain(.15),out);
+ }else if(kind==="wind"){
+  const a=filter("bandpass",480,.7),g=gain(.8);sway(a.frequency,.061,140);sway(a.frequency,.023,120,.4);sway(g.gain,.047,.29,.1);sway(g.gain,.083,.14,.6);chain(noise(B.pink),a,g,out);
+  const b=filter("bandpass",900,2.2),h=gain(.2);sway(b.frequency,.037,260,.7);sway(h.gain,.053,.15,.2);chain(noise(B.pink),b,h,out);
+  chain(noise(B.brown),filter("lowpass",300),gain(.28),out);
+ }else if(kind==="hum"){
+  // Пары близких тонов дают медленные биения, как у поющей чаши.
+  [[136,.07],[136.35,.06],[204,.06],[272,.09],[272.6,.075],[408,.045],[544.8,.022]].forEach(([f,v],i)=>{const o=c.createOscillator(),g=gain(v);o.frequency.value=f;sway(g.gain,.03+i*.011,v*.35,i*.17);chain(o,g,out);o.start(t);src.push(o);});
+ }
+ return src;
+}
+function bgPlay(fade){
+ bgStop(.3);if(bgKind==="none")return;
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();
+  const m=audio.createGain(),t=audio.currentTime;m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(bgGain(),t+fade);m.connect(audio.destination);bg={m,src:bgBuild(audio,bgKind,m)};}catch(e){}
+}
+function bgStop(fade){clearTimeout(bgPreview);if(!bg)return;const b=bg,t=audio.currentTime;bg=null;b.m.gain.cancelScheduledValues(t);b.m.gain.setValueAtTime(b.m.gain.value,t);b.m.gain.linearRampToValueAtTime(0,t+fade);b.src.forEach(s=>s.stop(t+fade+.05));b.src[0].onended=()=>b.m.disconnect();}
+const BG_END=5000; // за столько до конца фон начинает затихать, чтобы колокольчик прозвучал в тишине
+function bgSit(fade){if(sitOn&&!document.hidden&&sitLeftMs>BG_END)bgPlay(fade);}
+function bgListen(){bgPlay(.6);bgPreview=setTimeout(()=>bgStop(1.5),7000);}
+function paintBg(){document.querySelectorAll("[data-bg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.bg===bgKind));$("bgVolRow").classList.toggle("hidden",bgKind==="none");$("bgVol").value=bgVol;}
+function initBg(){
+ paintBg();
+ document.querySelectorAll("[data-bg]").forEach(b=>b.addEventListener("click",()=>{bgKind=b.dataset.bg;localStorage.setItem("moveBg",bgKind);paintBg();bgListen();}));
+ $("bgVol").addEventListener("input",()=>{bgVol=+$("bgVol").value;localStorage.setItem("moveBgVol",bgVol);if(!bg){bgListen();return;}const t=audio.currentTime;bg.m.gain.cancelScheduledValues(t);bg.m.gain.setTargetAtTime(bgGain(),t,.08);clearTimeout(bgPreview);bgPreview=setTimeout(()=>bgStop(1.5),7000);});
+}
 // ===== Медитация =====
 let sitMin=+(localStorage.getItem("moveSit")||5),sitTick=null,sitOn=false,sitLeftMs=0,sitMark=0,sitCredit=0,sitDone=false;
 function bell(){if(!soundOn)return;duck(4000);try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();[[396,.3,5],[792,.12,3.5],[1188,.05,2]].forEach(([f,v,len])=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+len);});}catch(e){}}
@@ -726,11 +785,12 @@ function sitUpdate(){
  const total=sitMin*60,spent=Math.floor((total*1000-sitLeftMs)/1000);
  if(spent>=60&&spent>sitCredit){work.mind=(work.mind||0)+spent-sitCredit;sitCredit=spent;if(spent%30===0)commitWork();}
  $("sitClock").textContent=fmt(sitLeftMs/1000);$("sitBar").style.width=spent/total*100+"%";
+ if(sitOn&&bg&&sitLeftMs<=BG_END)bgStop(Math.max(.5,sitLeftMs/1000-.5));
  if(sitOn&&sitLeftMs<=0)sitFinish();
 }
-function sitRun(on){if(on===sitOn)return;if(!on)sitUpdate();if(sitDone)return;sitOn=on;sitMark=Date.now();clearInterval(sitTick);if(on)sitTick=setInterval(sitUpdate,250);else commitWork();$("sitPause").textContent=T(on?"Ⅱ Пауза":"▶ Продолжить");$("orb").classList.toggle("still",!on);}
+function sitRun(on){if(on===sitOn)return;if(!on)sitUpdate();if(sitDone)return;sitOn=on;sitMark=Date.now();clearInterval(sitTick);if(on){sitTick=setInterval(sitUpdate,250);bgSit(4);}else{commitWork();bgStop(.6);}$("sitPause").textContent=T(on?"Ⅱ Пауза":"▶ Продолжить");$("orb").classList.toggle("still",!on);}
 function sitLog(){commitWork();const m=Math.floor(sitCredit/60);if(!m)return;const h=JSON.parse(localStorage.getItem("moveHistory")||"[]");h.unshift({date:new Date().toLocaleDateString("ru-RU"),minutes:m,kind:"mind"});localStorage.setItem("moveHistory",JSON.stringify(h.slice(0,365)));}
-function sitFinish(){if(sitDone)return;sitDone=true;sitOn=false;clearInterval(sitTick);bell();sitLog();$("sitTitle").textContent=T("Готово");$("sitHint").textContent=T("Не спеши вставать. Открой глаза и сделай пару спокойных вдохов.");$("orb").classList.add("still");$("sitPause").classList.add("hidden");$("sitStop").textContent=T("Закрыть");}
+function sitFinish(){if(sitDone)return;bgStop(.3);sitDone=true;sitOn=false;clearInterval(sitTick);bell();sitLog();$("sitTitle").textContent=T("Готово");$("sitHint").textContent=T("Не спеши вставать. Открой глаза и сделай пару спокойных вдохов.");$("orb").classList.add("still");$("sitPause").classList.add("hidden");$("sitStop").textContent=T("Закрыть");}
 function startSit(){
  history.pushState({m:1},"");sitDone=false;sitOn=false;sitCredit=0;sitLeftMs=sitMin*60000;
  Object.values(TABS).forEach(id=>$(id).classList.add("hidden"));$("nav").classList.add("hidden");$("sit").classList.remove("hidden");document.body.classList.add("calm");
@@ -739,10 +799,11 @@ function startSit(){
 }
 function leaveSit(){if($("sit").classList.contains("hidden"))return;unduck();if(!sitDone){sitRun(false);sitLog();sitDone=true;}$("sit").classList.add("hidden");document.body.classList.remove("calm");}
 function initMind(){
+ initBg();
  if(![5,10,15,20].includes(sitMin))sitMin=5;paintSitChoice();
  document.querySelectorAll("[data-sit]").forEach(b=>b.addEventListener("click",()=>{sitMin=+b.dataset.sit;localStorage.setItem("moveSit",sitMin);paintSitChoice();}));
  $("sitStart").addEventListener("click",startSit);$("sitPause").addEventListener("click",()=>sitRun(!sitOn));$("sitStop").addEventListener("click",()=>history.back());
- document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sitOn)sitUpdate();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)bgStop(.5);else if(sitOn){sitUpdate();bgSit(2);}});
 }
 window.addEventListener("popstate",()=>{leaveSit();showSetup();const t=history.state&&history.state.t;if(TABS[t])setTab(t);});
 function startSession(){let s=makeSession();if(!s.steps.length)return;if(!(history.state&&history.state.w))history.pushState({w:1},"");session=s.steps;sessionRounds=s.rounds;sessionMinutes=s.mins;sessionLevel=s.lv;idx=0;totalElapsed=0;counted=false;running=false;clearInterval(tick);$("setup").classList.add("hidden");$("nav").classList.add("hidden");$("done").classList.add("hidden");$("workout").classList.remove("hidden");$("sessionMeta").textContent=T("{0} мин · {1}",s.mins,levelNames[s.lv]);showPlan();renderStep();window.scrollTo(0,0);}

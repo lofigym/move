@@ -14,7 +14,7 @@ A free Android app that builds bodyweight workouts. No ads, no account, no inter
 - **Shows your balance** on a six-sided chart: upper body, lower body, core, cardio, mobility and mind.
 - **Keeps a weekly goal**, 1 to 7 workouts, with a streak counted in weeks.
 - **Shares your result** through any app on your phone, when you tap the button.
-- **Includes a simple breathing meditation** for 5, 10, 15 or 20 minutes.
+- **Includes a simple breathing meditation** for 5, 10, 15 or 20 minutes, with optional rain, waves, wind or hum in the background.
 - **Takes your own exercises**, with a category and difficulty.
 - **Speaks English and Russian.**
 

@@ -11,8 +11,8 @@ android {
         applicationId = "com.move.bodyweight"
         minSdk = 23
         targetSdk = 34
-        versionCode = 13
-        versionName = "1.9.6"
+        versionCode = 14
+        versionName = "1.9.7"
     }
 
     compileOptions {
