@@ -9,9 +9,12 @@ A free Android app that builds bodyweight workouts. No ads, no account, no inter
 ## What it does
 
 - **Builds a workout** from the areas you pick, 5 to 40 minutes long, at three levels.
-- **Shows each exercise** with a simple animated figure: 51 exercises built in.
-- **Runs the timer for you**, with sound signals. The screen turns amber during rest.
-- **Shows your balance** on a five-sided chart: upper body, lower body, core, cardio and mobility.
+- **Shows each exercise** with a simple animated figure: 100 exercises built in, all done on the spot.
+- **Runs the timer for you**, with sound signals for rest, rounds and switching sides, shows the time left and lowers your music during signals. The screen turns amber during rest.
+- **Shows your balance** on a six-sided chart: upper body, lower body, core, cardio, mobility and mind.
+- **Keeps a weekly goal**, 1 to 7 workouts, with a streak counted in weeks.
+- **Shares your result** through any app on your phone, when you tap the button.
+- **Includes a simple breathing meditation** for 5, 10, 15 or 20 minutes.
 - **Takes your own exercises**, with a category and difficulty.
 - **Speaks English and Russian.**
 

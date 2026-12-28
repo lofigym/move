@@ -1,0 +1,15 @@
+# Signing keys: never commit these
+*.jks
+*.keystore
+key-info.txt
+MOVE-signing-key.zip
+
+# Builds and local files
+*.apk
+*.aab
+*.idsig
+.gradle/
+build/
+.idea/
+local.properties
+.DS_Store
